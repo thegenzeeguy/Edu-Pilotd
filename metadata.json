@@ -1,0 +1,6 @@
+{
+  "name": "ExamPilot",
+  "description": "Your Smart Examination Companion for Ghanaian BECE and WASSCE past questions, mock exams, offline learning, and AI tutoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

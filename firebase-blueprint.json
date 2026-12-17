@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or administrator profile, onboarding choices, theme preferences, and server-verified subscription state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "examCategory": { "type": "string", "enum": ["BECE", "WASSCE"] },
+        "educationalLevel": { "type": "string", "enum": ["JHS", "SHS"] },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "classLevel": { "type": "string", "maxLength": 40 },
+        "programmeId": { "type": "string", "maxLength": 64 },
+        "selectedCoreSubjects": { "type": "array" },
+        "selectedElectiveSubjects": { "type": "array" },
+        "preferredTheme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "soundEnabled": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "subscriptionPlan": { "type": "string", "enum": ["free", "pro"] },
+        "subscriptionExpiresAt": { "type": "string", "maxLength": 64 },
+        "proEntitlementToken": { "type": "string", "maxLength": 1024 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "examCategory", "educationalLevel", "preferredTheme", "soundEnabled", "subscriptionPlan", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Verified past examination question or teacher-created practice question with mandatory examination year and metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examType": { "type": "string", "enum": ["BECE", "WASSCE"] },
+        "category": { "type": "string", "enum": ["Core", "Elective", "CCP"] },
+        "programme": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "integer" },
+        "paper": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "questionNumber": { "type": "integer" },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtopic": { "type": "string", "maxLength": 120 },
+        "questionType": { "type": "string", "enum": ["multiple_choice", "true_false", "short_answer", "structured", "essay"] },
+        "questionText": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "diagramUrl": { "type": "string", "maxLength": 500 },
+        "options": { "type": "object" },
+        "correctAnswer": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "explanation": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "sourceReference": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "licenceInfo": { "type": "string", "maxLength": 300 },
+        "contentOrigin": { "type": "string", "enum": ["verified_past", "teacher_practice"] },
+        "verificationStatus": { "type": "string", "enum": ["draft", "under_review", "approved", "published", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examType", "category", "subjectId", "subjectName", "year", "paper", "questionNumber", "topic", "questionType", "questionText", "correctAnswer", "explanation", "sourceReference", "contentOrigin", "verificationStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CurriculumItem": {
+      "title": "CurriculumItem",
+      "description": "Administrator-managed subject, topic, subtopic, or programme-subject curriculum entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examType": { "type": "string", "enum": ["BECE", "WASSCE"] },
+        "category": { "type": "string", "enum": ["Core", "Elective", "CCP"] },
+        "programmeId": { "type": "string", "maxLength": 80 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "topics": { "type": "array" },
+        "years": { "type": "array" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examType", "category", "subjectName", "topics", "updatedBy", "updatedAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Completed or synced practice/mock exam session owned by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["topic", "year", "subject", "random", "mock", "full_paper"] },
+        "examType": { "type": "string", "enum": ["BECE", "WASSCE"] },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "programme": { "type": "string", "maxLength": 80 },
+        "year": { "type": "string", "maxLength": 20 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "durationSeconds": { "type": "integer" },
+        "topicBreakdown": { "type": "object" },
+        "source": { "type": "string", "enum": ["online", "offline_sync"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "mode", "examType", "subjectId", "subjectName", "totalQuestions", "correctCount", "incorrectCount", "unansweredCount", "accuracy", "durationSeconds", "source", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Student bookmarked question with personal revision notes and list tag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "examType": { "type": "string", "enum": ["BECE", "WASSCE"] },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "integer" },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "questionPreview": { "type": "string", "maxLength": 300 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "revisionList": { "type": "string", "maxLength": 80 },
+        "isDifficult": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "questionId", "examType", "subjectName", "year", "topic", "isDifficult", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPayment": {
+      "title": "SubscriptionPayment",
+      "description": "Verified Mobile Money or card payment transaction for ExamPilot Pro.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "provider": { "type": "string", "enum": ["paystack_momo", "hubtel_momo", "sandbox_momo"] },
+        "network": { "type": "string", "maxLength": 40 },
+        "phoneLast4": { "type": "string", "maxLength": 8 },
+        "amountGhs": { "type": "number" },
+        "planPeriod": { "type": "string", "enum": ["monthly", "termly", "annual"] },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["verified", "pending", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "amountGhs", "planPeriod", "reference", "status", "createdAt"]
+    },
+    "ErrorReport": {
+      "title": "ErrorReport",
+      "description": "Student-submitted report on question wording, year, or answer key accuracy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "questionId", "reason", "status", "createdAt"]
+    },
+    "ContentAuditLog": {
+      "title": "ContentAuditLog",
+      "description": "Immutable audit trail of administrator edits to questions and curriculum.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "action", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and settings (owner or admin only)."
+    },
+    "/users/{userId}/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Synced student practice and mock examination results."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Student bookmarked questions and personal notes."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Verified past questions and approved practice items."
+    },
+    "/curriculum/{curriculumId}": {
+      "schema": { "$ref": "#/entities/CurriculumItem" },
+      "description": "Curriculum subjects, topics, and examination years."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPayment" },
+      "description": "Subscription payment records."
+    },
+    "/errorReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ErrorReport" },
+      "description": "Reported question errors for admin review."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ContentAuditLog" },
+      "description": "Admin content audit logs."
+    }
+  }
+}
